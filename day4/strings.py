@@ -116,10 +116,80 @@ print(text.find("5")) #-1
 substring = 'da'
 print(text.index(substring))
 
+#rfind is the mirror of find — the r stands for "right," so it searches from the right end and returns the position of the last occurrence:
+"Coding For All".find("l")     # 12  — FIRST l (searching left to right)
+"Coding For All".rfind("l")    # 13  — LAST l (searching right to left)
 #rindex
 print(text.rindex(substring))
 
-#isalnum(): Checks  alphanumeric character
+#isalnum(): Checks  alphanumeric character: isalnum() returns True when every character is either a letter or a digit
+# all letters → True
+#all digits → True
+#mix of letters and digits → True
+#anything else mixed in (space, -, !, @, .) → False
 print(text.isalnum())
 text_1 = "30daysofPython"
-print(text_1.isalnum())
+text_2 = "ThirtyDaysPython"
+print(text_1.isalnum()) # True — digits and letters, all alphanumeric
+print(text_2.isalnum())  # True — all letters; letters ARE alphanumeric
+print("Thirty Days".isalnum()) # False — the SPACE isn't a letter or digit
+print("30-days".isalnum()) # False — the hyphen isn't alphanumeric
+print("".isalnum()) #False empty string (needs at least one char)
+
+#isalpha(): Checks if all string elements are alphabet characters (a-z and A-Z)
+text = "Thirty Days of Python"
+print(text.isalpha()) # False, space is once again excluded
+text ="ThirtyDaysofPython"
+print(text.isalpha()) # True
+num = '123'
+print(num.isalpha()) #false
+
+#isdecimal(): Checks if all characters in a string are decimal (0-9)
+text = "thirty days of python"
+print(text.isdecimal()) #false
+text = "123"
+print(text.isdecimal())  #'123' is a string, but every character in it ('1', '2', '3') is a decimal digit — so isdecimal() returns True.
+print("12.5".isdecimal()) #false  — the '.' isn't a digit
+print("12a".isdecimal()) #False- a is not a digit
+print("\u00B2".isdecimal()) #False - isdecimal() only accepts the plain digits 0–9. A superscript ² is a digit-like symbol, but it's not a plain decimal digit, so isdecimal() rejects it.
+
+#isdigit(): Checks if all characters in a string are numbers (0-9 and some other unicode characters for numbers)
+text = "thirty"
+print(text.isdigit()) # False
+text ='30'
+print(text.isdigit()) # true
+print('\u00B2'.isdigit()) # true
+
+#isnumeric():Checks if all characters in a string are numbers or number related (just like isdigit(), just accepts more symbols, like ½)
+#isidentifier(): Checks for a valid identifier - it checks if a string is a valid variable name
+# islower(): Checks if all alphabet characters in the string are lowercase
+# isupper(): Checks if all alphabet characters in the string are uppercase
+# join(): Returns a concatenated string
+#strip(): Removes all given characters starting from the beginning and end of the string
+text = "thirty days of pythoonnn"
+print(text.strip('noth')) # 'irty days of py'
+#replace(): Replaces substring with a given string
+challenge = 'thirty days of python'
+print(challenge.replace('python', 'coding')) # 'thirty days of coding'
+#split(): Splits the string, using given string or space as a separator
+challenge = 'thirty days of python'
+print(challenge.split()) # ['thirty', 'days', 'of', 'python']
+challenge = 'thirty, days, of, python'
+print(challenge.split(', ')) # ['thirty', 'days', 'of', 'python']
+#swapcase(): Converts all uppercase characters to lowercase and all lowercase characters to uppercase characters
+# challenge = 'thirty days of python'
+print(challenge.swapcase())   # THIRTY DAYS OF PYTHON
+challenge = 'Thirty Days Of Python'
+print(challenge.swapcase())  # tHIRTY dAYS oF pYTHON
+
+# ididentifier()
+"name".isidentifier()       # True  — plain letters
+"_name".isidentifier()      # True  — starting underscore is allowed
+"name_1".isidentifier()     # True  — letters, digit, underscore
+"age2".isidentifier()       # True  — digit is fine (just not first)
+
+"2age".isidentifier()       # False — starts with a digit
+"my name".isidentifier()    # False — contains a space
+"my-name".isidentifier()    # False — hyphen isn't allowed
+"first!".isidentifier()     # False — ! isn't allowed
+"".isidentifier()           # False — empty string
